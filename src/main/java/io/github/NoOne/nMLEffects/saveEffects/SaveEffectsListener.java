@@ -21,10 +21,6 @@ public class SaveEffectsListener implements Listener {
 
         if (savedEffectsManager.hasUUID(player)) {
             savedEffectsManager.removeEffectsFromConfig(player);
-            player.sendMessage("had saved effects to remove");
-            player.sendMessage("did it clear? " + !savedEffectsManager.hasUUID(player));
-        } else {
-            player.sendMessage("did not have saved effects to remove");
         }
     }
 }

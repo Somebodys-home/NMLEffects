@@ -47,11 +47,7 @@ public class SavedEffectsManager extends ConfigManager {
     }
 
     public boolean hasUUID(Player player) {
-        String uuid = player.getUniqueId().toString();
-        player.sendMessage("Joining UUID: " + uuid);
-        player.sendMessage("Keys in config: " + config.getKeys(false));
-        player.sendMessage("contains: " + config.contains(uuid));
-        return config.contains(uuid);
+        return config.contains(player.getUniqueId().toString());
     }
 
     private String playerStatsToString(HashMap<PlayerStat, Double> stats) {

@@ -56,6 +56,7 @@ public class CustomEffectTracker {
                     UUID uuid = mapIterator.next();
 
                     if (Bukkit.getPlayer(uuid) != null && Bukkit.getPlayer(uuid).isOnline()) {
+                        Player player = Bukkit.getPlayer(uuid);
                         ArrayList<CustomEffect> effects = customEffects.get(uuid);
 
                         // tick down the seconds for every effect
@@ -63,7 +64,7 @@ public class CustomEffectTracker {
 
                         for (CustomEffect customEffect : effects) {
                             if (customEffect.isMarkedForRemoval()) { // remove the stat change if the effect is marked for removal by tick down
-                                Bukkit.getPluginManager().callEvent(new StatChangeEvent(Bukkit.getPlayer(uuid), customEffect.getPlayerStat(), -customEffect.getChange()));
+                                Bukkit.getPluginManager().callEvent(new StatChangeEvent(player, customEffect.getPlayerStat(), -customEffect.getChange()));
                             }
                         }
 
@@ -71,6 +72,7 @@ public class CustomEffectTracker {
 
                         if (effects.isEmpty()) {
                             mapIterator.remove();
+                            player.sendPlayerListFooter(Component.empty());
                         }
                     }
 

@@ -38,6 +38,11 @@ public class CustomEffect {
         }
     }
 
+    // effects in pdc key data are stored as (stat):(change)-(seconds)/...
+    public String toKeyString() {
+        return playerStat.toString() + ":" + change + "-" + seconds;
+    }
+
     public Component toComponent() {
         ItemStat itemStat = playerStat.toItemStat();
         NamedTextColor namedTextColor = switch (itemStat.toChatColor()) {

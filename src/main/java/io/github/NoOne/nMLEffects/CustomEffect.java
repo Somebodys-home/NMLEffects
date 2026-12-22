@@ -38,6 +38,31 @@ public class CustomEffect {
         }
     }
 
+    @Override
+    public String toString() {
+        if (change == 0) {
+            return "";
+        } else {
+            ItemStat itemStat = playerStat.toItemStat();
+            String sign = "+";
+            String timeString = "";
+
+            if (change < 0) {
+                sign = "-";
+            }
+
+            if (seconds > 0) { // for effects with a timer on it
+                timeString = " §r§8(" + Food.formatTime(seconds) + ")";
+            }
+
+            if (change == (int) change) {
+                return itemStat.toChatColor() + sign + " " + Math.abs((int) change) + " " + itemStat + " " + itemStat.toEmoji() + timeString;
+            } else {
+                return itemStat.toChatColor() + sign + " " + Math.abs(change) + " " + itemStat + " " + itemStat.toEmoji() + timeString;
+            }
+        }
+    }
+
     // effects in pdc key data are stored as (stat):(change)-(seconds)/...
     public String toKeyString() {
         return playerStat.toString() + ":" + change + "-" + seconds;

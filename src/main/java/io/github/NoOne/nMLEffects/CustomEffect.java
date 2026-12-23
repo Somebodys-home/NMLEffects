@@ -38,6 +38,7 @@ public class CustomEffect {
         }
     }
 
+    // mainly for using it in item descriptions
     @Override
     public String toString() {
         if (change == 0) {
@@ -46,19 +47,16 @@ public class CustomEffect {
             ItemStat itemStat = playerStat.toItemStat();
             String sign = "+";
             String timeString = "";
+            String changeString = "" + Math.abs(change);
 
-            if (change < 0) {
-                sign = "-";
-            }
+            if (change < 0) sign = "-";
+            if (seconds > 0) timeString = " §r§8(" + Food.formatTime(seconds) + ")"; // for effects with a timer on it
+            if (change == (int) change) changeString = "" + Math.abs((int) change);
 
-            if (seconds > 0) { // for effects with a timer on it
-                timeString = " §r§8(" + Food.formatTime(seconds) + ")";
-            }
-
-            if (change == (int) change) {
-                return itemStat.toChatColor() + sign + " " + Math.abs((int) change) + " " + itemStat + " " + itemStat.toEmoji() + timeString;
+            if (seconds > 0 && (playerStat == PlayerStat.HEALTH || playerStat == PlayerStat.OVERHEALTH || playerStat == PlayerStat.CURRENT_ENERGY)) {
+                return itemStat.toChatColor() + sign + " " + changeString + " " + itemStat + " " + itemStat.toEmoji() + " / s" + timeString;
             } else {
-                return itemStat.toChatColor() + sign + " " + Math.abs(change) + " " + itemStat + " " + itemStat.toEmoji() + timeString;
+                return itemStat.toChatColor() + sign + " " + changeString + " " + itemStat + " " + itemStat.toEmoji() + timeString;
             }
         }
     }
@@ -81,10 +79,11 @@ public class CustomEffect {
             case "§7" -> NamedTextColor.GRAY;
             case "§5" -> NamedTextColor.DARK_PURPLE;
             case "§9" -> NamedTextColor.BLUE;
+            case "§6" -> NamedTextColor.GOLD;
             default -> NamedTextColor.DARK_GRAY;
         };
-
         String changeString;
+        String timeString;
 
         if (change < 0) {
             changeString = "";
@@ -98,7 +97,6 @@ public class CustomEffect {
             changeString += String.valueOf(this.change);
         }
 
-        String timeString;
 
         if (seconds > 0) { // for effects with a timer on it
             timeString = "(" + Food.formatTime(secondsLeft) + ")";
@@ -123,5 +121,9 @@ public class CustomEffect {
 
     public boolean isMarkedForRemoval() {
         return markedForRemoval;
+    }
+
+    public boolean isRepeatingEffect() {
+        return playerStat == PlayerStat.HEALTH || playerStat == PlayerStat.OVERHEALTH || playerStat == PlayerStat.CURRENT_ENERGY;
     }
 }

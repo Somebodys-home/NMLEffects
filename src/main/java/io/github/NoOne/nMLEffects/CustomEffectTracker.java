@@ -54,9 +54,9 @@ public class CustomEffectTracker {
 
                 while (mapIterator.hasNext()) {
                     UUID uuid = mapIterator.next();
+                    Player player = Bukkit.getPlayer(uuid);
 
-                    if (Bukkit.getPlayer(uuid) != null && Bukkit.getPlayer(uuid).isOnline()) {
-                        Player player = Bukkit.getPlayer(uuid);
+                    if (player != null && player.isOnline()) {
                         ArrayList<CustomEffect> effects = customEffects.get(uuid);
 
                         // tick down the seconds for every effect
@@ -75,10 +75,28 @@ public class CustomEffectTracker {
                             player.sendPlayerListFooter(Component.empty());
                         }
                     }
-
                 }
             }
         }.runTaskTimer(nmlEffects, 0, 20);
+    }
+
+    public static void repeatingEffectsTask() {
+        new BukkitRunnable() {
+            @Override
+            public void run() {
+                for (UUID uuid : customEffects.keySet()) {
+                    Player player = Bukkit.getPlayer(uuid);
+
+                    if (player != null && player.isOnline()) {
+                        for (CustomEffect customEffect : customEffects.get(uuid)) {
+                            if (customEffect.isRepeatingEffect()) {
+                                Bukkit.getPluginManager().callEvent(new StatChangeEvent(player, customEffect.getPlayerStat(), customEffect.getChange() / 10.0));
+                            }
+                        }
+                    }
+                }
+            }
+        }.runTaskTimer(nmlEffects, 0, 2);
     }
 
     public static void addCustomEffect(Player player, CustomEffect customEffect) {
@@ -86,7 +104,10 @@ public class CustomEffectTracker {
 
         effects.add(customEffect);
         customEffects.put(player.getUniqueId(), effects);
-        Bukkit.getPluginManager().callEvent(new StatChangeEvent(player, customEffect.getPlayerStat(), customEffect.getChange()));
+
+        if (!customEffect.isRepeatingEffect()) {
+            Bukkit.getPluginManager().callEvent(new StatChangeEvent(player, customEffect.getPlayerStat(), customEffect.getChange()));
+        }
     }
 
     public static void removeCustomEffect(Player player, CustomEffect customEffect) {
@@ -98,7 +119,11 @@ public class CustomEffectTracker {
 
             if (effect.equals(customEffect)) {
                 iterator.remove();
-                Bukkit.getPluginManager().callEvent(new StatChangeEvent(player, customEffect.getPlayerStat(), -customEffect.getChange()));
+
+                if (!customEffect.isRepeatingEffect()) {
+                    Bukkit.getPluginManager().callEvent(new StatChangeEvent(player, customEffect.getPlayerStat(), -customEffect.getChange()));
+                }
+
                 break;
             }
         }

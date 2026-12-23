@@ -20,6 +20,7 @@ public final class NMLEffects extends NMLPlugin {
 
         CustomEffectTracker.showEffectsTask();
         CustomEffectTracker.tickDownEffectsTask();
+        CustomEffectTracker.repeatingEffectsTask();
 
         registerCommand("giveEffect", new GiveEffectCommand());
         registerCommand("removeEffect", new RemoveEffectCommand());

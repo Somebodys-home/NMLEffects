@@ -63,9 +63,9 @@ public class CustomEffect {
         }
     }
 
-    // effects in pdc key data are stored as (stat):(change)-(seconds)/...
+    // effects in pdc key data are stored as (stat):(change)#(seconds)/...
     public String toKeyString() {
-        return playerStat.toString() + ":" + change + "-" + seconds;
+        return playerStat.toString() + ":" + change + "#" + seconds;
     }
 
     public Component toComponent() {

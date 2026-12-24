@@ -22,10 +22,12 @@ public class SavedEffectsManager extends ConfigManager {
         for (UUID uuid : customEffects.keySet()) {
             HashMap<PlayerStat, Double> totalStats = new HashMap<>(){{
                 for (CustomEffect customEffect : customEffects.get(uuid)) {
-                    PlayerStat playerStat = customEffect.getPlayerStat();
-                    double change = customEffect.getChange();
+                    if (!customEffect.isRepeatingEffect()) {
+                        PlayerStat playerStat = customEffect.getPlayerStat();
+                        double change = customEffect.getChange();
 
-                    put(playerStat, getOrDefault(playerStat, 0.0) + change);
+                        put(playerStat, getOrDefault(playerStat, 0.0) + change);
+                    }
                 }
             }};
 

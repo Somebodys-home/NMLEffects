@@ -87,6 +87,7 @@ public class CustomEffectTracker {
                 for (UUID uuid : customEffects.keySet()) {
                     Player player = Bukkit.getPlayer(uuid);
 
+                    // basically the repeating effects give their effect every second, this is just divided in 10
                     if (player != null && player.isOnline()) {
                         for (CustomEffect customEffect : customEffects.get(uuid)) {
                             if (customEffect.isRepeatingEffect()) {

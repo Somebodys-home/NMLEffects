@@ -53,8 +53,8 @@ public class CustomEffect {
             if (seconds > 0) timeString = " §r§8(" + Food.formatTime(seconds) + ")"; // for effects with a timer on it
             if (change == (int) change) changeString = "" + Math.abs((int) change);
 
-            if (seconds > 0 && (playerStat == PlayerStat.HEALTH || playerStat == PlayerStat.OVERHEALTH || playerStat == PlayerStat.CURRENT_ENERGY)) {
-                return itemStat.toChatColor() + sign + " " + changeString + " " + itemStat + " " + itemStat.toEmoji() + " / s" + timeString;
+            if (isRepeatingEffect()) {
+                return itemStat.toChatColor() + sign + " " + changeString + " " + itemStat + " " + itemStat.toEmoji() + " §r§f/ s" + timeString;
             } else {
                 return itemStat.toChatColor() + sign + " " + changeString + " " + itemStat + " " + itemStat.toEmoji() + timeString;
             }
@@ -104,11 +104,22 @@ public class CustomEffect {
             timeString = "(∞)";
         }
 
-        return Component
-                .text(changeString + " " + itemStat + " " + itemStat.toEmoji() + " ", namedTextColor)
-                .append(
-                        Component.text(timeString, NamedTextColor.DARK_GRAY)
-                );
+        if (isRepeatingEffect()) {
+            return Component
+                    .text(changeString + " " + itemStat + " " + itemStat.toEmoji() + " ", namedTextColor)
+                    .append(
+                            Component.text("/ s ", NamedTextColor.WHITE)
+                    )
+                    .append(
+                            Component.text(timeString, NamedTextColor.DARK_GRAY)
+                    );
+        } else {
+            return Component
+                    .text(changeString + " " + itemStat + " " + itemStat.toEmoji() + " ", namedTextColor)
+                    .append(
+                            Component.text(timeString, NamedTextColor.DARK_GRAY)
+                    );
+        }
     }
 
     public PlayerStat getPlayerStat() {
@@ -124,6 +135,6 @@ public class CustomEffect {
     }
 
     public boolean isRepeatingEffect() {
-        return playerStat == PlayerStat.HEALTH || playerStat == PlayerStat.OVERHEALTH || playerStat == PlayerStat.CURRENT_ENERGY;
+        return (playerStat == PlayerStat.HEALTH || playerStat == PlayerStat.OVERHEALTH || playerStat == PlayerStat.CURRENT_ENERGY) && seconds > 0;
     }
 }

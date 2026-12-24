@@ -38,6 +38,10 @@ public class CustomEffect {
         }
     }
 
+    public boolean isRepeatingEffect() {
+        return (playerStat == PlayerStat.HEALTH || playerStat == PlayerStat.OVERHEALTH || playerStat == PlayerStat.CURRENT_ENERGY) && seconds > 0;
+    }
+
     // mainly for using it in item descriptions
     @Override
     public String toString() {
@@ -134,7 +138,7 @@ public class CustomEffect {
         return markedForRemoval;
     }
 
-    public boolean isRepeatingEffect() {
-        return (playerStat == PlayerStat.HEALTH || playerStat == PlayerStat.OVERHEALTH || playerStat == PlayerStat.CURRENT_ENERGY) && seconds > 0;
+    public int getSeconds() {
+        return seconds;
     }
 }

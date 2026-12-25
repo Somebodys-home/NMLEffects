@@ -103,8 +103,10 @@ public class CustomEffectTracker {
     public static void addCustomEffect(Player player, CustomEffect customEffect) {
         ArrayList<CustomEffect> effects = customEffects.getOrDefault(player.getUniqueId(), new ArrayList<>());
 
-        effects.add(customEffect);
-        customEffects.put(player.getUniqueId(), effects);
+        if (customEffect.getSeconds() > 0) {
+            effects.add(customEffect);
+            customEffects.put(player.getUniqueId(), effects);
+        }
 
         if (!customEffect.isRepeatingEffect()) {
             Bukkit.getPluginManager().callEvent(new StatChangeEvent(player, customEffect.getPlayerStat(), customEffect.getChange()));

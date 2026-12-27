@@ -1,7 +1,7 @@
 package io.github.NoOne.nMLEffects;
 
+import io.github.NoOne.nMLItems.LoreFormatter;
 import io.github.NoOne.nMLItems.enums.ItemStat;
-import io.github.NoOne.nMLItems.itemDictionary.Food;
 import io.github.NoOne.nMLPlayerStats.statSystem.PlayerStat;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -54,7 +54,7 @@ public class CustomEffect {
             String changeString = "" + Math.abs(change);
 
             if (change < 0) sign = "-";
-            if (seconds > 0) timeString = " §r§8(" + Food.formatTime(seconds) + ")"; // for effects with a timer on it
+            if (seconds > 0) timeString = " §r§8(" + LoreFormatter.formatTime(seconds) + ")"; // for effects with a timer on it
             if (change == (int) change) changeString = "" + Math.abs((int) change);
 
             if (isRepeatingEffect()) {
@@ -103,7 +103,7 @@ public class CustomEffect {
 
 
         if (seconds > 0) { // for effects with a timer on it
-            timeString = "(" + Food.formatTime(secondsLeft) + ")";
+            timeString = "(" + LoreFormatter  .formatTime(secondsLeft) + ")";
         } else { // for infinite effects
             timeString = "(∞)";
         }

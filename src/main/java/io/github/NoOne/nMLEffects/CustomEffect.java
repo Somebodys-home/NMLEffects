@@ -102,7 +102,7 @@ public class CustomEffect {
         }
 
 
-        if (seconds > 0) { // for effects with a timer on it
+        if (seconds > 0) { // for effects with a timer on it pluh
             timeString = "(" + LoreFormatter.formatTime(secondsLeft) + ")";
         } else { // for infinite effects
             timeString = "(∞)";

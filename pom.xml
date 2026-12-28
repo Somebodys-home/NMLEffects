@@ -5,7 +5,7 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>io.github.NoOne</groupId>
-    <artifactId>NMLEffects</artifactId>
+    <artifactId>nmleffects</artifactId>
     <version>1.0-SNAPSHOT</version>
     <packaging>jar</packaging>
 
@@ -20,6 +20,7 @@
 
     <build>
         <defaultGoal>clean package</defaultGoal>
+        <finalName>NMLEffects</finalName>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>

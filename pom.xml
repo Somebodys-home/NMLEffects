@@ -84,12 +84,8 @@
             <url>https://repo.papermc.io/repository/maven-public/</url>
         </repository>
         <repository>
-            <id>jitpack.io</id>
-            <url>https://jitpack.io</url>
-        </repository>
-        <repository>
             <id>github</id>
-            <url>https://maven.pkg.github.com/somebodys-home/*</url>
+            <url>https://maven.pkg.github.com/somebodys-home/*</url> <!-- This allows access to all packages/repos under somebodys-home -->
         </repository>
     </repositories>
 
@@ -101,24 +97,19 @@
             <scope>provided</scope>
         </dependency>
         <dependency>
-            <groupId>com.github.Somebodys-home</groupId>
-            <artifactId>NMLCommands</artifactId>
-            <version>74bba7815b</version>
+            <groupId>io.github.NoOne</groupId>
+            <artifactId>nmlcommands</artifactId>
+            <version>1.0-SNAPSHOT</version>
         </dependency>
         <dependency>
-            <groupId>com.github.Somebodys-home</groupId>
-            <artifactId>NMLConfig</artifactId>
-            <version>eec34b3a04</version>
+            <groupId>io.github.NoOne</groupId>
+            <artifactId>nmlconfig</artifactId>
+            <version>1.0-SNAPSHOT</version>
         </dependency>
         <dependency>
-            <groupId>com.github.Somebodys-home</groupId>
-            <artifactId>NMLPlugin</artifactId>
-            <version>2c91a169a0</version>
-        </dependency>
-        <dependency>
-            <groupId>com.github.Somebodys-home</groupId>
-            <artifactId>NMLPlayerStats</artifactId>
-            <version>44f8528303</version>
+            <groupId>io.github.NoOne</groupId>
+            <artifactId>nmlplayerstats</artifactId>
+            <version>1.0-SNAPSHOT</version>
             <scope>provided</scope>
         </dependency>
         <dependency>

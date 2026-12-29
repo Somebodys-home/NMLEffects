@@ -5,9 +5,9 @@ import io.github.NoOne.nMLEffects.commands.GiveEffectCommand;
 import io.github.NoOne.nMLEffects.commands.RemoveEffectCommand;
 import io.github.NoOne.nMLEffects.saveEffects.SaveEffectsListener;
 import io.github.NoOne.nMLEffects.saveEffects.SavedEffectsManager;
-import io.github.NoOne.nMLPlugin.NMLPlugin;
+import org.bukkit.plugin.java.JavaPlugin;
 
-public final class NMLEffects extends NMLPlugin {
+public final class NMLEffects extends JavaPlugin {
     private static NMLEffects instance;
     private ConfigTemplate savedEffectsConfig;
     private SavedEffectsManager savedEffectsManager;
@@ -22,9 +22,9 @@ public final class NMLEffects extends NMLPlugin {
         CustomEffectTracker.tickDownEffectsTask();
         CustomEffectTracker.repeatingEffectsTask();
 
-        registerCommand("giveEffect", new GiveEffectCommand());
-        registerCommand("removeEffect", new RemoveEffectCommand());
-        registerListener(new SaveEffectsListener(this));
+        getServer().getPluginManager().registerEvents(new SaveEffectsListener(this), this);
+        getCommand("giveEffect").setExecutor(new GiveEffectCommand());
+        getCommand("removeEffect").setExecutor(new RemoveEffectCommand());
     }
 
     @Override
